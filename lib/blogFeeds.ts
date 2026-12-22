@@ -94,7 +94,7 @@ export function buildLlmsTxt(): string {
     '',
     '## Blog',
     '',
-    ...posts.map(p => '- [' + p.title + '](' + SITE_URL + '/blog/' + p.slug + '.md): ' + p.description),
+    ...posts.map(p => '- [' + p.title + '](' + SITE_URL + '/blog/md/' + p.slug + '): ' + p.description),
     '',
     '## Optional',
     '',

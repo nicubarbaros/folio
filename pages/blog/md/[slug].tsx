@@ -1,7 +1,7 @@
 import type { GetServerSideProps } from 'next';
 import { getPost } from '../../../lib/blog';
 
-// Served at /blog/<slug>.md through a rewrite in next.config.js. A markdown copy for LLMs and readers.
+// Served at /blog/md/<slug>. A markdown copy for LLMs and readers.
 export const getServerSideProps: GetServerSideProps = async ({ params, res }) => {
   const slug = typeof params?.slug === 'string' ? params.slug : '';
   const post = getPost(slug);

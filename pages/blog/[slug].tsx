@@ -43,7 +43,7 @@ const BlogPostPage: NextPage<Props> = ({ post }) => {
         jsonLd={jsonLd}
       />
       <Head>
-        <link rel="alternate" type="text/markdown" href={path + '.md'} />
+        <link rel="alternate" type="text/markdown" href={'/blog/md/' + post.slug} />
       </Head>
       <main className="blog-column">
         <header className="blog-site">

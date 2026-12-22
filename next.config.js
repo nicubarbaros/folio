@@ -9,7 +9,6 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: "/okie/updates", destination: "/okie/updates/index.html" },
-      { source: "/blog/:slug.md", destination: "/blog/md/:slug" },
       { source: "/llms.txt", destination: "/agents/llms" },
       { source: "/llms-full.txt", destination: "/agents/llms-full" },
     ];
