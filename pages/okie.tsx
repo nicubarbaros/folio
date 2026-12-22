@@ -3,6 +3,7 @@ import type { NextPage } from 'next';
 import Head from 'next/head';
 import { useOkieEngagement } from '../hooks/useOkieEngagement';
 import OkieFooter from '../components/OkieFooter';
+import OkieTeamWaitlist from '../components/OkieTeamWaitlist';
 import okie from '../settings/okie';
 import type { OkieCtaLocation } from '../utils/okieAnalytics';
 import {
@@ -80,7 +81,7 @@ const howSteps: Array<{ id: HowStepId; number: string; title: string; body: stri
     id: 'inbox',
     number: '1',
     title: 'Inbox',
-    body: 'PRs waiting on you, sorted by how much attention they need.'
+    body: 'PRs waiting on you, ranked by how much they need you, with the reasons.'
   },
   {
     id: 'workflows',
@@ -599,10 +600,10 @@ const Okie: NextPage = () => {
   return (
     <div className="okie" ref={pageRef}>
       <Head>
-        <title>Okie — Better PR reviews for GitHub</title>
+        <title>Okie — Know which PRs need a deep review</title>
         <meta
           name="description"
-          content="Okie is a Mac app for reviewing GitHub pull requests. It reads the PR before you do, writes the brief, groups 142 files into 4 review units, and walks you through them. You approve on GitHub."
+          content="For tech leads and senior engineers who review other people's and agents' pull requests. Okie ranks the GitHub PRs waiting on you and explains why each one is there."
         />
       </Head>
 
@@ -616,12 +617,13 @@ const Okie: NextPage = () => {
           </div>
 
           <h1 className="okie-title">
-            Understand the change. <em>Then decide.</em>
+            Know which PRs <em>need a deep review.</em>
           </h1>
 
           <p className="okie-lede">
-            Okie is a Mac app for reviewing GitHub pull requests. It reads the PR before you do, writes the brief,
-            groups 142 files into 4 review units, and walks you through them. You approve on GitHub.
+            For tech leads and senior engineers who review other people&apos;s and agents&apos; pull requests. Okie is a
+            Mac app that ranks the GitHub PRs waiting on you and explains why each one is there, so you spend your time
+            on the changes that need a close look.
           </p>
 
           <div className="okie-actions">
@@ -784,16 +786,15 @@ const Okie: NextPage = () => {
           </ScaleFrame>
 
           <p className="okie-shot-caption">
-            The Review Brief for PR #481. What changed, why, which parts of the system move, and the four units worth
-            your time.
+            The Review Brief for PR #481. What changed, why, which parts of the system move, and where to look first.
           </p>
         </section>
 
         <section className="okie-problem" data-okie-section="problem">
           <div className="okie-eyebrow">THE PROBLEM</div>
           <p className="okie-problem-text">
-            You open a 2,000-line PR and start at file 1. Generated noise sits next to the one behavioral change. The
-            diff viewer treats them the same. <span>Time to a confident approval is the cost.</span>
+            Reviewers often can&apos;t tell which PRs are routine and which need deep scrutiny. Agent PRs flood the
+            queue. <span>Okie ranks the PRs waiting on you and explains why each one is there.</span>
           </p>
         </section>
 
@@ -857,7 +858,7 @@ const Okie: NextPage = () => {
             Okie
           </div>
           <h2 className="okie-download-title">
-            macOS. Connect GitHub. Pick repos. <em>Review.</em>
+            Know which PRs need a deep review. <em>Then decide.</em>
           </h2>
           <div className="okie-download-actions">
             <DownloadCta variant="invert" location="download" />
@@ -865,6 +866,8 @@ const Okie: NextPage = () => {
             <span className="okie-download-note">{licenseNote}</span>
           </div>
         </section>
+
+        <OkieTeamWaitlist />
 
         <OkieFooter />
       </div>
