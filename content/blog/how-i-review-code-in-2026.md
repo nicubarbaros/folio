@@ -10,10 +10,10 @@ How the code looks should be handled by gardening of the codebase. Gates, skills
 
 [Potato (Lauren Tan)](https://x.com/poteto/status/2124525336994177412) calls this "gardening of your codebase". The idea: make the mistakes agents and humans keep repeating impossible, with architecture first, then types, then a lint whose error names the fix, then a test.
 
-So when I open a PR, I'm looking for one of two things:
+So when I open a PR, I'm looking for two things:
 
-- criticals
-- someone I'm tracking
+- criticals: changes that can break auth, billing, data or production
+- proof: tests, screenshots or logs that show it works
 
 Yes, you can leave the actual review to Claude. But not all the PRs need my attention. The hard part is knowing which ones do.
 
