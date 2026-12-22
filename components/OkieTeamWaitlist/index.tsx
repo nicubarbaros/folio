@@ -51,11 +51,11 @@ export default function OkieTeamWaitlist() {
     <section className="okie-teams" id="teams" data-okie-section="teams">
       <div className="okie-eyebrow">OKIE FOR TEAMS</div>
       <h2 className="okie-teams-title">
-        Okie for teams. <em>Join the waitlist.</em>
+        Okie for teams. <em>Get early access.</em>
       </h2>
       <p className="okie-teams-text">
-        Today Okie is one Mac app for one reviewer. If your team wants to see which PRs need a deep review across its
-        repos, join the waitlist. We&apos;ll email you if we build it.
+        Okie for teams shows which PRs need a deep review across all your team&apos;s repos. Join the waitlist and
+        we&apos;ll email you when it&apos;s ready.
       </p>
 
       {status === 'done' ? (
