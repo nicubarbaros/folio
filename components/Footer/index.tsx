@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React from 'react';
 
 const links = [
@@ -14,6 +15,10 @@ export default function Footer() {
       <span>© {year} Nicu Barbaros</span>
 
       <div className="home-footer-links">
+        <Link href="/blog">
+          <a className="home-footer-link">Blog</a>
+        </Link>
+
         {links.map(link => (
           <a key={link.label} className="home-footer-link" href={link.href} target="_blank" rel="noopener noreferrer">
             {link.label}

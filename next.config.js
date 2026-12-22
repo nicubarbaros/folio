@@ -7,7 +7,10 @@ const nextConfig = {
     includePaths: [path.join(__dirname, "styles")],
   },
   async rewrites() {
-    return [{ source: "/okie/updates", destination: "/okie/updates/index.html" }];
+    return [
+      { source: "/okie/updates", destination: "/okie/updates/index.html" },
+      { source: "/blog/:slug.md", destination: "/blog/md/:slug" },
+    ];
   },
   async headers() {
     return [
