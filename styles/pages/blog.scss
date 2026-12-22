@@ -1,0 +1,279 @@
+// Blog styled after lethain.com (Will Larson's blog): Avenir-style sans for the index and UI,
+// Georgia serif for post text and headings, blue underlined links, title left / date right list.
+
+$blog-sans: 'Avenir Next', Avenir, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Ubuntu,
+  Roboto, 'Segoe UI', Arial, sans-serif;
+$blog-serif: Georgia, 'Times New Roman', Times, serif;
+$blog-link: #357edd;
+$blog-link-hover: #96ccff;
+
+.blog {
+  min-height: 100vh;
+  background: #fff;
+  color: rgba(0, 0, 0, 0.9);
+  font-family: $blog-sans;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+// Index column: lethain homepage uses max-width 48rem, 90% width, 1rem padding.
+.blog-column {
+  box-sizing: border-box;
+  max-width: 48rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem 1rem 7rem;
+}
+
+// Post column: lethain post text is two thirds of a 64rem article, about 42.7rem.
+.blog-post .blog-column {
+  max-width: 42.7rem;
+}
+
+.blog *,
+.blog *::before,
+.blog *::after {
+  box-sizing: border-box;
+}
+
+.blog a {
+  display: inline;
+  color: $blog-link;
+  text-decoration: underline;
+  transition: color 0.15s ease-in;
+}
+
+.blog a:hover,
+.blog a:focus {
+  color: $blog-link-hover;
+}
+
+// Top links: like lethain's nav, sans, no underline, near-black, dim on hover.
+.blog-site {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 0 1rem;
+  margin-bottom: 2rem;
+  font-size: 16px;
+}
+
+.blog-site a {
+  color: rgba(0, 0, 0, 0.9);
+  text-decoration: none;
+  transition: opacity 0.15s ease-in;
+}
+
+.blog-site a:hover,
+.blog-site a:focus {
+  color: rgba(0, 0, 0, 0.9);
+  opacity: 0.5;
+}
+
+.blog-site-name {
+  font-size: 24px;
+  font-weight: 300;
+}
+
+// Index list: one row per post, title left (black, no underline), date right (mid grey).
+.blog-list {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+
+.blog-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.25rem 0;
+}
+
+.blog-list-link {
+  flex: 1 1 auto;
+  padding-right: 1rem;
+}
+
+.blog .blog-list-link {
+  color: #000;
+  text-decoration: none;
+  transition: opacity 0.15s ease-in;
+}
+
+.blog .blog-list-link:hover,
+.blog .blog-list-link:focus {
+  color: #000;
+  opacity: 0.5;
+}
+
+.blog-list-date {
+  flex: none;
+  white-space: nowrap;
+  padding: 0.25rem 0;
+  color: #555;
+}
+
+// Post header
+.blog-title {
+  margin: 1rem 0 0.25rem;
+  font-family: $blog-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000;
+}
+
+.blog-meta {
+  margin: 2rem 0 1rem;
+  font-size: 16px;
+  color: #555;
+}
+
+// Post body: Georgia 16px, #333, line-height 1.5.
+.blog-body {
+  font-family: $blog-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.blog-body p {
+  margin: 1rem 0;
+}
+
+.blog-body h2 {
+  margin: 1.5rem 0 1rem;
+  font-family: $blog-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #000;
+}
+
+.blog-body h3 {
+  margin: 1.25rem 0 0.75rem;
+  font-family: $blog-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #000;
+}
+
+.blog-body ul {
+  margin: 1rem 0;
+  padding-left: 2rem;
+  list-style: disc;
+}
+
+.blog-body li {
+  margin: 0 0 0.25rem;
+}
+
+.blog-body hr {
+  margin: 2rem 0 1rem;
+  border: 0;
+  border-top: 1px solid #ddd;
+}
+
+.blog-body code {
+  font-family: Consolas, monaco, monospace;
+  font-size: 0.9em;
+}
+
+.blog-footer {
+  margin-top: 3rem;
+  font-size: 16px;
+}
+
+// Small bar charts (:::chart blocks). Plain HTML/CSS, sans labels like lethain's UI text,
+// greys with near-black for the highlighted value, 4px radius at most.
+.blog-chart {
+  margin: 1.5rem 0 2rem;
+  padding: 0;
+  font-family: $blog-sans;
+}
+
+.blog-chart-title {
+  margin: 0 0 0.75rem;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #333;
+}
+
+.blog-chart-row {
+  margin: 0 0 0.75rem;
+}
+
+.blog-chart-row:last-child {
+  margin-bottom: 0;
+}
+
+.blog-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.3rem;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #555;
+}
+
+.blog-chart-value {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.blog-chart-track {
+  height: 10px;
+  background: #eee;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.blog-chart-bar {
+  height: 100%;
+  background: #bbb;
+  border-radius: 4px;
+}
+
+.blog-chart-row.is-highlight .blog-chart-head {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.blog-chart-row.is-highlight .blog-chart-value {
+  font-weight: 600;
+}
+
+.blog-chart-row.is-highlight .blog-chart-bar {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.blog-chart-source {
+  margin: 0.6rem 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #777;
+}
+
+@media (max-width: 600px) {
+  .blog-title {
+    font-size: 2.25rem;
+  }
+
+  .blog-site {
+    margin-bottom: 1rem;
+  }
+}
+
+.blog-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -59,7 +59,7 @@ function MyApp({ Component, pageProps }: AppProps) {
         {/* {!loader && ( */}
         <>
           {/* home and /okie pages are a single column; the fixed bar overlaps their intro */}
-          {pathname !== '/' && pathname !== '/okie' && !pathname.startsWith('/okie/') && <Header />}
+          {pathname !== '/' && pathname !== '/okie' && !pathname.startsWith('/okie/') && !pathname.startsWith('/blog') && <Header />}
           <Component {...pageProps} />
         </>
         {/* )} */}

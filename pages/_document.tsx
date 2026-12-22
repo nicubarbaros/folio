@@ -5,8 +5,14 @@ export default function Document() {
   const measurementId = gtag.GA_TRACKING_ID;
 
   return (
-    <Html>
+    <Html lang="en">
       <Head>
+        {/* Site-wide favicon: NB monogram. */}
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="alternate" type="application/rss+xml" title="Nicu Barbaros — Blog" href="/blog/rss.xml" />
+        <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
         {/* The tag is production-only. The id is public, and the client route tracker reads it from the window. */}
         {isProduction && measurementId && (
           <>

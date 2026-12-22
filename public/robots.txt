@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.nicubarbaros.com/sitemap.xml
+
+# For AI agents: https://www.nicubarbaros.com/llms.txt
