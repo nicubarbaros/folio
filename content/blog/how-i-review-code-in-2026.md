@@ -60,6 +60,21 @@ Needs a human:
 - changes with a wide blast radius across many modules
 - PRs from new teammates or agents with no track record
 
+## What I want to see in a PR description
+
+A good PR description tells me what happened before I open the diff. I want:
+
+- one line on why
+- what changed, as a short map of the parts that move
+- the key diffs right in the description, so I don't hunt for them
+- artifacts: test runs, logs, links
+- a chart when a metric moves
+- before and after screenshots for UI
+- a short video for a flow
+- how to revert
+
+This is what lets me, or a tool, tell in seconds whether a PR is critical.
+
 ## What we're working on at SE Ranking
 
 - Code gardening, so agents get great results by default.
