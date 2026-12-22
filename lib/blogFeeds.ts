@@ -61,6 +61,9 @@ export function buildSitemap(): string {
     { loc: SITE_URL + '/okie' },
     { loc: SITE_URL + '/okie/privacy' },
     { loc: SITE_URL + '/okie/terms' },
+    { loc: SITE_URL + '/work' },
+    { loc: SITE_URL + '/free-tools' },
+    { loc: SITE_URL + '/roadmap' },
     { loc: SITE_URL + '/blog', lastmod: latest },
     ...posts.map(p => ({ loc: SITE_URL + '/blog/' + p.slug, lastmod: p.updated || p.date }))
   ];
@@ -73,4 +76,41 @@ export function buildSitemap(): string {
     '</urlset>',
     ''
   ].join('\n');
+}
+
+// llms.txt (https://llmstxt.org): a short markdown index of the site for AI agents.
+export function buildLlmsTxt(): string {
+  const posts = getAllPosts();
+  return [
+    '# Nicu Barbaros',
+    '',
+    '> Software engineer in Chisinau, Moldova. Builds Okie, a macOS app that ranks which GitHub pull requests deserve a deep review, and writes short notes on code review and agents.',
+    '',
+    '## Okie',
+    '',
+    '- [Okie](' + SITE_URL + '/okie): Mac app that ranks the GitHub PRs waiting on you and explains why. $39 one-time, 7-day trial, Apple Silicon.',
+    '- [Okie privacy](' + SITE_URL + '/okie/privacy)',
+    '- [Okie terms](' + SITE_URL + '/okie/terms)',
+    '',
+    '## Blog',
+    '',
+    ...posts.map(p => '- [' + p.title + '](' + SITE_URL + '/blog/' + p.slug + '.md): ' + p.description),
+    '',
+    '## Optional',
+    '',
+    '- [Full text of all posts](' + SITE_URL + '/llms-full.txt)',
+    '- [RSS](' + SITE_URL + '/blog/rss.xml)',
+    '- [Sitemap](' + SITE_URL + '/sitemap.xml)',
+    ''
+  ].join('\n');
+}
+
+export function buildLlmsFullTxt(): string {
+  const posts = getAllPosts();
+  const parts = posts.map(meta => {
+    const post = getPost(meta.slug);
+    if (!post) return '';
+    return ['# ' + post.title, '', 'By Nicu Barbaros · ' + post.date, '', 'Canonical: ' + SITE_URL + '/blog/' + post.slug, '', post.markdown.trim(), ''].join('\n');
+  });
+  return ['# Nicu Barbaros — all blog posts', '', ...parts.filter(Boolean)].join('\n\n---\n\n');
 }
