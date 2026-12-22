@@ -37,6 +37,7 @@ $blog-link-hover: #96ccff;
 }
 
 .blog a {
+  display: inline;
   color: $blog-link;
   text-decoration: underline;
   transition: color 0.15s ease-in;
