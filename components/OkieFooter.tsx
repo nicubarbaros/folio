@@ -35,7 +35,7 @@ export default function OkieFooter() {
   return (
     <footer className="okie-footer" data-okie-section="footer">
       <span className="okie-footer-brand">
-        <span>Okie</span>· Better PR reviews for GitHub.
+        <span>Okie</span>· Know which PRs need a deep review.
       </span>
       <div className="okie-footer-links">
         <Link href="/">

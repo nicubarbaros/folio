@@ -2,7 +2,7 @@ import okie from '../settings/okie';
 import type { AnalyticsRuntime } from './gtag';
 import { trackEvent } from './gtag';
 
-export const OKIE_SECTIONS = ['hero', 'product', 'problem', 'how', 'download', 'footer'] as const;
+export const OKIE_SECTIONS = ['hero', 'product', 'problem', 'how', 'download', 'teams', 'footer'] as const;
 export type OkieSection = (typeof OKIE_SECTIONS)[number];
 export type OkieCtaLocation = 'hero' | 'download';
 

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Forms</title>
+  </head>
+  <body>
+    <!-- Hidden form so Netlify detects the Okie for teams waitlist. Keep the fields in sync with components/OkieTeamWaitlist. -->
+    <form name="okie-teams-waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="okie-teams-waitlist" />
+      <input name="bot-field" />
+      <input type="email" name="email" />
+      <select name="team-size">
+        <option value="2–5">2–5</option>
+        <option value="6–15">6–15</option>
+        <option value="16–50">16–50</option>
+        <option value="50+">50+</option>
+      </select>
+    </form>
+  </body>
+</html>

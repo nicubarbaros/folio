@@ -1614,6 +1614,112 @@ $shot-width: 952; // the 1040px frame at its design size, less its 44px padding
     color: rgba(255, 255, 255, 0.8);
   }
 
+  // Okie for teams waitlist
+
+  .okie-teams {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 24px;
+    border-top: 1px solid $okie-rule;
+  }
+
+  .okie-teams-title {
+    margin: 0;
+    font-weight: 400;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: pretty;
+
+    em {
+      font-family: 'Merriweather', Georgia, serif;
+      font-style: italic;
+      color: $okie-strong;
+    }
+  }
+
+  .okie-teams-text {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: $okie-muted;
+    max-width: 600px;
+    text-wrap: pretty;
+  }
+
+  .okie-teams-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .okie-teams-hp {
+    display: none;
+  }
+
+  .okie-teams-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 200px;
+  }
+
+  .okie-teams-label {
+    font-size: 13px;
+    color: $okie-faint;
+  }
+
+  .okie-teams-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid $okie-border;
+    background-color: $okie-chip;
+    color: $okie-strong;
+    font: inherit;
+    font-size: 15px;
+
+    &::placeholder {
+      color: $okie-faint;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $okie-blue;
+      outline-offset: 1px;
+    }
+  }
+
+  .okie-teams-select {
+    appearance: auto;
+  }
+
+  .okie-teams-submit {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: default;
+    }
+  }
+
+  .okie-teams-status {
+    margin: 0;
+    font-size: 17px;
+    color: $okie-strong;
+  }
+
+  .okie-teams-note {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: $okie-faint;
+  }
+
   // Footer
 
   .okie-footer {
@@ -1775,6 +1881,11 @@ $shot-width: 952; // the 1040px frame at its design size, less its 44px padding
   @media (max-width: 640px) {
     .okie-actions-note {
       flex-basis: 100%;
+    }
+
+    .okie-teams-submit {
+      width: 100%;
+      justify-content: center;
     }
 
     .okie-divider-title {
